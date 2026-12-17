@@ -1,8 +1,10 @@
 import Crypto
 import NonFungibleToken from "NonFungibleToken"
+import FungibleToken from "FungibleToken"
 import IPackNFT from "IPackNFT"
 import MetadataViews from "MetadataViews"
 import ViewResolver from "ViewResolver"
+import Pinnacle from "Pinnacle"
 
 /// Contract that defines Pack NFTs.
 ///
@@ -182,13 +184,29 @@ access(all) contract PackNFT: NonFungibleToken, IPackNFT {
         /// Return the metadata view types available for this NFT.
         ///
         access(all) view fun getViews(): [Type] {
-            return []
+            return [
+                Type<MetadataViews.Royalties>()
+            ]
         }
 
         /// Resolve this NFT's metadata views.
-        //// TODO: Implement metadata views as needed for the NFT the PackNFT is intended to contain
         ///
         access(all) view fun resolveView(_ view: Type): AnyStruct? {
+            switch view {
+                case Type<MetadataViews.Royalties>():
+                    let royaltyReceiver: Capability<&{FungibleToken.Receiver}> =
+                        getAccount(Pinnacle.royaltyAddress).capabilities.get<&{FungibleToken.Receiver}>(
+                            MetadataViews.getRoyaltyReceiverPublicPath())
+                    return MetadataViews.Royalties(
+                        [
+                            MetadataViews.Royalty(
+                                receiver: royaltyReceiver,
+                                cut: 0.075,
+                                description: "Pinnacle marketplace royalty"
+                            )
+                        ]
+                    )
+            }
             return nil
         }
     }

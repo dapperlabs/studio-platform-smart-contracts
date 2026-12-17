@@ -3,6 +3,7 @@
 		"FungibleToken": {
 			"source": "./contracts/imports/FungibleToken.cdc",
 			"aliases": {
+				"testing": "0000000000000002",
 				"mainnet": "f233dcee88fe0abe",
 				"testnet": "9a0766d93b6608b7",
 				"emulator": "ee82856bf20e2aa6"
@@ -11,6 +12,7 @@
 		"MetadataViews": {
 			"source": "./contracts/imports/MetadataViews.cdc",
 			"aliases": {
+				"testing": "0000000000000001",
 				"mainnet": "1d7e57aa55817448",
 				"testnet": "631e88ae7f1d7c20",
 				"emulator": "f8d6e0586b0a20c7"
@@ -19,6 +21,7 @@
 		"NonFungibleToken": {
 			"source": "./contracts/imports/NonFungibleToken.cdc",
 			"aliases": {
+				"testing": "0000000000000001",
 				"mainnet": "1d7e57aa55817448",
 				"testnet": "631e88ae7f1d7c20",
 				"emulator": "f8d6e0586b0a20c7"
@@ -27,6 +30,7 @@
 		"ViewResolver": {
 			"source": "./contracts/imports/ViewResolver.cdc",
 			"aliases": {
+				"testing": "0000000000000001",
 				"mainnet": "1d7e57aa55817448",
 				"testnet": "631e88ae7f1d7c20",
 				"emulator": "f8d6e0586b0a20c7"
@@ -42,13 +46,23 @@
 		"IPackNFT": {
 			"source": "./contracts/IPackNFT.cdc",
 			"aliases": {
+				"testing": "0000000000000008",
 				"mainnet": "18ddf0823a55a0ee",
 				"testnet": "d8f6346999b983f5"
 			}
 		},
 		"PackNFT": {
-			"source": "./contracts/PackNFT.cdc",
+			"source": "./contracts/PackNFT_Pinnacle.cdc",
 			"aliases": {
+				"testing": "0000000000000007",
+				"mainnet": "edf9df96c92f4595",
+				"testnet": "a2526e2d9cc7f0d2"
+			}
+		},
+		"Pinnacle": {
+			"source": "./contracts/imports/Pinnacle.cdc",
+			"aliases": {
+				"testing": "0000000000000007",
 				"mainnet": "edf9df96c92f4595",
 				"testnet": "a2526e2d9cc7f0d2"
 			}
@@ -63,7 +77,8 @@
 		"emulator": "127.0.0.1:3569",
 		"mainnet": "access.mainnet.nodes.onflow.org:9000",
 		"sandboxnet": "access.sandboxnet.nodes.onflow.org:9000",
-		"testnet": "access.devnet.nodes.onflow.org:9000"
+		"testnet": "access.devnet.nodes.onflow.org:9000",
+		"testing": "127.0.0.1:3569"
 	},
 	"accounts": {
 		"emulator-account": {
@@ -83,6 +98,12 @@
 						{"type": "Path","value": {"domain": "storage", "identifier": "DistCreator"}},
 						{"type": "Path","value": {"domain": "storage", "identifier": "DistManager"}},
 						{"type": "String","value": "0.1"}
+					]
+				},
+				{
+					"name": "Pinnacle",
+					"args": [
+						{"type": "UInt64","value": "259200"}
 					]
 				},
 				{
